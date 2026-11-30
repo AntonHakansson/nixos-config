@@ -59,6 +59,22 @@
         "type": "github"
       }
     },
+    "firstmate": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796037812,
+        "narHash": "sha256-bu6YB4tgG+sD88JWlgzCuSOtM4C6HrZ81dcnSgHY0lM=",
+        "owner": "kunchenguid",
+        "repo": "firstmate",
+        "rev": "d03dcbc150dd7d68194e542953747d211ec0e51d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kunchenguid",
+        "repo": "firstmate",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -317,6 +333,7 @@
       "inputs": {
         "agenix": "agenix",
         "emacs-overlay": "emacs-overlay",
+        "firstmate": "firstmate",
         "hakanssn-webserver": "hakanssn-webserver",
         "home-manager": "home-manager",
         "impermanence": "impermanence",

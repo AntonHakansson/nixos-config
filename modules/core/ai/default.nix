@@ -13,13 +13,37 @@ let
   };
 in
 {
+  imports = [ ./firstmate.nix ];
+
   options.hakanssn.core.ai.enable = lib.mkEnableOption "ai";
 
   config = lib.mkIf config.hakanssn.core.ai.enable {
-    hakanssn.core.zfs.homeCacheLinks = [ ".pi" ];
+    hakanssn.core.zfs.homeCacheLinks = [
+      ".pi"
+      # herdr: session/workspace layout + agent-detection state. Sockets inside
+      # are per-boot anyway, but recovery reconciles against the layout.
+      ".config/herdr"
+      ".local/state/herdr"
+    ];
+    hakanssn.core.ai.firstmate.enable = lib.mkDefault true;
 
     home-manager.users.hakanssn = { ... }: {
-      programs.herdr.enable = true;
+      programs.herdr = {
+        enable = true;
+        settings = {
+          onboarding = false;
+          ui = {
+            status_indicators = "symbols";
+            toast.delivery = "system";
+            sound.enabled = false;
+          };
+          keys = {
+            cycle_pane_next = [ "prefix+tab" "prefix+o" ];
+            # prefix+o is its default key; unbind so the cycle binding is unambiguous.
+            open_notification_target = "";
+          };
+        };
+      };
       programs.pi-coding-agent = {
         enable = true;
         package = pi-with-audio;
@@ -43,8 +67,6 @@ in
 
       # Declarative skills and extensions from ./pi/
       home.file.".pi/agent/AGENTS.md".source = ./pi/AGENTS.md;
-      home.file.".pi/agent/skills/lavish/SKILL.md".source =
-        ./pi/skills/lavish/SKILL.md;
     };
   };
 }

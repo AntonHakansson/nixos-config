@@ -44,6 +44,11 @@
       url = "github:AntonHakansson/hakanssn.com";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # firstmate agent distro: raw source (not a flake), pinned commit.
+    firstmate = {
+      url = "github:kunchenguid/firstmate";
+      flake = false;
+    };
   };
 
   outputs =
