@@ -37,19 +37,14 @@ in
             "npm:@juicesharp/rpiv-voice"
             "npm:@juicesharp/rpiv-ask-user-question"
             "npm:pi-hermes-memory"
-            "npm:pi-subagents"
           ];
         };
       };
 
       # Declarative skills and extensions from ./pi/
       home.file.".pi/agent/AGENTS.md".source = ./pi/AGENTS.md;
-      home.file.".pi/agent/skills/caveman/SKILL.md".source =
-        ./pi/skills/caveman/SKILL.md;
       home.file.".pi/agent/skills/lavish/SKILL.md".source =
         ./pi/skills/lavish/SKILL.md;
-      home.file.".pi/agent/extensions/caveman/index.ts".source =
-        ./pi/extensions/caveman/index.ts;
     };
   };
 }
