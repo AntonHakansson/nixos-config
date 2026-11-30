@@ -1424,6 +1424,10 @@ current buffer, killing it."
      ))
   )
 
+(use-package pilish
+  :ensure t
+  :init (defalias 'pi 'pilish))
+
 (use-package eww
   ;; Web browser
   :ensure nil
