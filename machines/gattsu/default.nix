@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ config, pkgs, ... }: {
   imports = [ ./hardware.nix ];
 
   networking.hostName = "gattsu";
@@ -42,6 +42,15 @@
   # Distrobox
   virtualisation.podman.enable = true;
   environment.systemPackages = [ pkgs.distrobox pkgs.signal-desktop ];
+
+  # Tailscale: reach sshd (standard OpenSSH, not Tailscale SSH) from a phone
+  services.tailscale.enable = true;
+  hakanssn.core.zfs.systemDataLinks = [ "/var/lib/tailscale" ];
+  networking.firewall = {
+    trustedInterfaces = [ "tailscale0" ];
+    allowedUDPPorts = [ config.services.tailscale.port ];
+    checkReversePath = "loose";
+  };
 
   # Disable auto-upgrade
   system.autoUpgrade.enable = false;
